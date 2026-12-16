@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workspace palette",
+    "description": "Ctrl/Cmd+P quick search and switching for workspaces and sessions.",
+    "detail": "docs/DETAIL.md"
+  }
+}
