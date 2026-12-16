@@ -136,7 +136,7 @@ window.__ModuleLoader__.load({
         // comfortable "current item" band), without touching page-level scroll.
         // Bounded retries; silently gives up when the sidebar is hidden.
         function revealInSidebar(workspaceId, sessionId) {
-          const deadline = Date.now() + 2000;
+          const deadline = Date.now() + 3000;
           const scrollToBand = (row) => {
             let scroller = row.parentElement;
             while (scroller !== null && scroller !== document.body) {
@@ -148,10 +148,9 @@ window.__ModuleLoader__.load({
               row.scrollIntoView({ block: 'center' });
               return;
             }
-            const top = scroller.getBoundingClientRect().top;
-            const height = scroller.getBoundingClientRect().height;
-            const offset = row.getBoundingClientRect().top - top;
-            scroller.scrollTop += offset - height * 0.3;
+            const rect = scroller.getBoundingClientRect();
+            const offset = row.getBoundingClientRect().top - rect.top;
+            scroller.scrollTop += offset - rect.height * 0.3;
           };
           const tick = () => {
             let row = document.querySelector(`[data-row-key="session:${sessionId}"]`);
@@ -160,7 +159,8 @@ window.__ModuleLoader__.load({
               if (group !== null && group.getAttribute('aria-expanded') === 'false') {
                 group.click();
               }
-              // Long groups render only a head; expand the "show N more" button.
+              // Long groups render only a head; keep raising the watermark until
+              // the target row mounts (each click renders 5 more, or all).
               const overflow = document.querySelector(`[data-row-key="overflow:${workspaceId}"]`);
               if (overflow !== null && overflow.getAttribute('aria-expanded') === 'false') {
                 overflow.click();
@@ -169,6 +169,14 @@ window.__ModuleLoader__.load({
             }
             if (row !== null) {
               scrollToBand(row);
+              // The browser's row-mount and expand animations shift layout after
+              // the first scroll; re-check twice so the row stays in the band.
+              window.setTimeout(() => {
+                if (row.isConnected) scrollToBand(row);
+              }, 200);
+              window.setTimeout(() => {
+                if (row.isConnected) scrollToBand(row);
+              }, 500);
               return;
             }
             if (Date.now() < deadline) window.setTimeout(tick, 120);
