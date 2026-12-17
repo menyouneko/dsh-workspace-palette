@@ -30,7 +30,21 @@ Quick workspace switching for DeepSeek Harness, like an editor command palette.
 
 ## 安装
 
-方式一（推荐）：直接从 GitHub 安装
+### 方式一（推荐）：GitHub 地址直装
+
+在 DSH 的插件安装入口直接填入 GitHub 地址，让 DSH 自动拉取安装：
+
+```text
+github:menyouneko/dsh-workspace-palette
+```
+
+也可以锁定到某个提交版本：
+
+```text
+github:menyouneko/dsh-workspace-palette#<commit-sha>
+```
+
+### 方式二：克隆仓库后本地安装
 
 ```bash
 git clone https://github.com/menyouneko/dsh-workspace-palette.git
@@ -39,7 +53,9 @@ git clone https://github.com/menyouneko/dsh-workspace-palette.git
 然后在 DSH 的 **Plugins → Add plugin** 中选择克隆下来的
 `dsh-workspace-palette/` 目录即可，无需任何配置。
 
-方式二：下载 ZIP 解压后，同样在 **Plugins → Add plugin** 中选择解压出的
+### 方式三：下载 ZIP 安装
+
+下载仓库 ZIP 解压后，在 **Plugins → Add plugin** 中选择解压出的
 包目录（包含 `package.json` 的那一层）。
 
 ## Shortcuts
@@ -68,7 +84,22 @@ needed.
 
 ## Install
 
-Option 1 (recommended): install straight from GitHub
+### Option 1 (recommended): install directly from the GitHub URL
+
+Paste the GitHub address into DSH's plugin install entry and let DSH fetch and
+install it:
+
+```text
+github:menyouneko/dsh-workspace-palette
+```
+
+You can also pin a specific commit:
+
+```text
+github:menyouneko/dsh-workspace-palette#<commit-sha>
+```
+
+### Option 2: clone the repository and install locally
 
 ```bash
 git clone https://github.com/menyouneko/dsh-workspace-palette.git
@@ -77,6 +108,8 @@ git clone https://github.com/menyouneko/dsh-workspace-palette.git
 Then in DSH, open **Plugins → Add plugin** and pick the cloned
 `dsh-workspace-palette/` directory. No configuration required.
 
-Option 2: download the repository as a ZIP, unpack it, and pick the unpacked
+### Option 3: install from a ZIP download
+
+Download the repository as a ZIP, unpack it, and pick the unpacked
 package directory (the layer containing `package.json`) in **Plugins →
 Add plugin**.
