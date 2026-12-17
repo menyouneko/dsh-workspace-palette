@@ -58,6 +58,10 @@ git clone https://github.com/menyouneko/dsh-workspace-palette.git
 下载仓库 ZIP 解压后，在 **Plugins → Add plugin** 中选择解压出的
 包目录（包含 `package.json` 的那一层）。
 
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。
+
 ## Shortcuts
 
 | Action | Windows / Linux | macOS |
@@ -113,3 +117,7 @@ Then in DSH, open **Plugins → Add plugin** and pick the cloned
 Download the repository as a ZIP, unpack it, and pick the unpacked
 package directory (the layer containing `package.json`) in **Plugins →
 Add plugin**.
+
+## License
+
+Released under the [MIT License](LICENSE).
