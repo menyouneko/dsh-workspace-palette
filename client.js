@@ -97,7 +97,10 @@ window.__ModuleLoader__.load({
             color: var(--dsw-alias-label-tertiary);
             font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
           }
-          .wspalette-row-active { background: var(--dsw-alias-interactive-bg-hover); }
+          .wspalette-row-active {
+            /* Brand blue from the plugin icon (rgb(36,123,191)) at readable alpha. */
+            background: rgba(36, 123, 191, 0.35);
+          }
           .wspalette-empty { padding: 16px 12px; color: var(--dsw-alias-label-tertiary); font-size: 13px; }
           .wspalette-hint {
             margin: 0px 10px 8px;
