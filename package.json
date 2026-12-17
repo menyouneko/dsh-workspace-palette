@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "license": "MIT",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/menyouneko/dsh-workspace-palette.git"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
