@@ -1,7 +1,6 @@
 {
   "meta": {
     "title": "Workspace palette",
-    "description": "Ctrl/Cmd+P quick search and switching for workspaces and sessions.",
-    "detail": "docs/DETAIL.md"
+    "description": "Quick workspace switching plugin. Press Ctrl+P (Cmd+P on macOS) or Ctrl+Shift+P to quickly search and open a workspace. While a session of the current workspace is open, Ctrl+Up / Ctrl+Down (Cmd+Up / Cmd+Down on macOS) cycles to the previous / next session in the sidebar's displayed order."
   }
 }

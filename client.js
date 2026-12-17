@@ -18,10 +18,19 @@ window.__ModuleLoader__.load({
             switchPrev: 'Previous session in workspace',
             switchNext: 'Next session in workspace',
           },
+          // DSH's Chinese locale id is 'zh'; register it under both spellings
+          // so either environment resolves the Chinese dictionary.
+          'zh': {
+            placeholder: '搜索工作区...',
+            empty: '没有匹配的工作区',
+            openHint: 'Enter 打开 · Esc 关闭',
+            switchPrev: '切换到工作区内上一个会话',
+            switchNext: '切换到工作区内下一个会话',
+          },
           'zh-CN': {
             placeholder: '搜索工作区...',
             empty: '没有匹配的工作区',
-            openHint: '回车打开 · Esc 关闭',
+            openHint: 'Enter 打开 · Esc 关闭',
             switchPrev: '切换到工作区内上一个会话',
             switchNext: '切换到工作区内下一个会话',
           },
@@ -36,75 +45,64 @@ window.__ModuleLoader__.load({
           tag.textContent = `
           .wspalette-mask {
             position: fixed; inset: 0; z-index: 3000;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(2px);
+            background: var(--dsw-alias-bg-mask-1, rgba(0, 0, 0, 0.35));
             display: flex; align-items: flex-start; justify-content: center;
             padding-top: 14vh;
           }
           .wspalette-box {
             width: min(560px, calc(100vw - 48px));
-            background: var(--dsw-alias-bg-overlay);
-            border: 1px solid var(--dsw-alias-border-l1);
-            border-radius: 16px;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08),
-              0 12px 40px rgba(0, 0, 0, 0.24),
-              0 32px 80px rgba(0, 0, 0, 0.18);
+            background: var(--dsw-alias-bg-layer-2);
+            border: none;
+            border-radius: var(--dsw-radius-lg);
+            box-shadow: var(--dsw-elevation-prominent);
             overflow: hidden;
             display: flex; flex-direction: column;
           }
           .wspalette-input {
-            margin: 14px 14px 10px;
-            padding: 11px 14px;
-            border: 1px solid var(--dsw-alias-border-l1);
-            border-radius: 12px;
-            background: var(--dsw-alias-bg-layer-1);
+            margin: 10px 10px 8px;
+            padding: 8px 12px 8px 14px;
+            border: 0.5px solid var(--dsw-alias-border-l2);
+            border-radius: var(--dsw-radius-md);
+            background: transparent;
             color: var(--dsw-alias-label-primary);
             font-size: 14px;
-            line-height: 1.4;
+            font-weight: 400;
+            line-height: 22px;
             outline: none;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-            transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1),
-              box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
-              background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+            transition: border-color 180ms var(--ds-ease-in-out, ease-in-out),
+              background-color 180ms var(--ds-ease-in-out, ease-in-out);
           }
           .wspalette-input::placeholder {
-            color: var(--dsw-alias-label-secondary);
-            opacity: 0.7;
-            transition: opacity 150ms ease;
+            color: var(--dsw-alias-label-tertiary);
           }
           .wspalette-input:hover:not(:focus) {
-            border-color: var(--dsw-alias-border-l2);
-            background: var(--dsw-alias-bg-layer-2);
+            background: var(--dsw-alias-interactive-bg-hover);
           }
           .wspalette-input:focus {
-            border-color: var(--dsw-alias-brand-primary);
-            background: var(--dsw-alias-bg-base);
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04),
-              0 0 0 3px color-mix(in srgb, var(--dsw-alias-brand-primary) 22%, transparent);
-          }
-          .wspalette-input:focus::placeholder { opacity: 0.4; }
-          .wspalette-list { max-height: 320px; overflow-y: auto; padding: 0 8px 8px; }
+            border-color: var(--dsw-alias-border-l3);
+            background: var(--dsw-alias-interactive-bg-hover);
+          }          .wspalette-input:focus::placeholder { opacity: 0.6; }
+          /* Rows are 50px tall (7+18+2+16); 6 rows = 300px so the scroll edge
+             never cuts through a row's text. */
+          .wspalette-list { max-height: 300px; overflow-y: auto; padding: 2px 10px 16px; }
           .wspalette-row {
             display: flex; flex-direction: column; gap: 2px;
-            padding: 8px 10px; border-radius: 8px; cursor: pointer;
-            border-left: 3px solid transparent;
+            padding: 7px 10px; border-radius: var(--dsw-radius-sm); cursor: pointer;
           }
           .wspalette-row-title {
             color: var(--dsw-alias-label-primary);
-            font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
           }
           .wspalette-row-path {
-            color: var(--dsw-alias-label-secondary);
-            font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            color: var(--dsw-alias-label-tertiary);
+            font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
           }
-          .wspalette-row-active {
-            background: var(--dsw-alias-bg-layer-2);
-            border-left-color: var(--dsw-alias-brand-primary);
-          }
-          .wspalette-empty { padding: 16px 12px; color: var(--dsw-alias-label-secondary); font-size: 13px; }
+          .wspalette-row-active { background: var(--dsw-alias-interactive-bg-hover); }
+          .wspalette-empty { padding: 16px 12px; color: var(--dsw-alias-label-tertiary); font-size: 13px; }
           .wspalette-hint {
-            padding: 8px 12px; border-top: 1px solid var(--dsw-alias-border-l1);
-            color: var(--dsw-alias-label-secondary); font-size: 12px;
+            margin: 0px 10px 8px;
+            padding: 8px 4px 0; border-top: 0.5px solid var(--dsw-alias-border-l2);
+            color: var(--dsw-alias-label-tertiary); font-size: 12px;
           }
           `;
           document.head.append(tag);
@@ -134,9 +132,20 @@ window.__ModuleLoader__.load({
         // row after navigation, expand its workspace group if collapsed, then
         // scroll it to about one third from the top of its list viewport (the
         // comfortable "current item" band), without touching page-level scroll.
-        // Bounded retries; silently gives up when the sidebar is hidden.
+        // A generation token cancels every pending timer of a superseded reveal,
+        // so rapid Ctrl+Up/Down switching never lets stale scrolls fight the
+        // newest one.
+        let revealGeneration = 0;
         function revealInSidebar(workspaceId, sessionId) {
+          const generation = ++revealGeneration;
           const deadline = Date.now() + 3000;
+          const timers = [];
+          const later = (fn, ms) => {
+            timers.push(window.setTimeout(() => {
+              if (generation !== revealGeneration) return;
+              fn();
+            }, ms));
+          };
           const scrollToBand = (row) => {
             let scroller = row.parentElement;
             while (scroller !== null && scroller !== document.body) {
@@ -171,15 +180,11 @@ window.__ModuleLoader__.load({
               scrollToBand(row);
               // The browser's row-mount and expand animations shift layout after
               // the first scroll; re-check twice so the row stays in the band.
-              window.setTimeout(() => {
-                if (row.isConnected) scrollToBand(row);
-              }, 200);
-              window.setTimeout(() => {
-                if (row.isConnected) scrollToBand(row);
-              }, 500);
+              later(() => { if (row.isConnected) scrollToBand(row); }, 200);
+              later(() => { if (row.isConnected) scrollToBand(row); }, 500);
               return;
             }
-            if (Date.now() < deadline) window.setTimeout(tick, 120);
+            if (Date.now() < deadline) later(tick, 120);
           };
           tick();
         }
@@ -204,21 +209,33 @@ window.__ModuleLoader__.load({
           const snap = workspacesSnapshot();
           const ws = snap.items.find(item => item.sessionIds.includes(current.id));
           if (ws === undefined) return { status: 'blocked', reason: 'current session has no workspace' };
-          // Mirror the browser's display order: pinned rows first, then the
-          // Workspace inventory order; blank placeholders and archived rows
-          // never participate.
+          // Mirror the browser's display order. The sidebar's own sort
+          // preference ("Last updated" vs "Manual") lives in its private view
+          // store, so the rendered row order in the DOM is the source of truth:
+          // adopt it for every row currently mounted (the visible head), and
+          // keep the computed "updated desc, pinned first" order for the rest.
           const byId = ctx.sessions.list.getSnapshot().byId;
           const pinned = new Set(snap.pinnedSessionIds);
           const archived = new Set(snap.archivedSessionIds);
-          const ordered = [];
-          for (const wantPinned of [true, false]) {
-            for (const id of ws.sessionIds) {
-              const summary = byId[id];
-              if (summary === undefined || summary.blank) continue;
-              if (archived.has(id)) continue;
-              if (pinned.has(id) !== wantPinned) continue;
-              ordered.push(id);
-            }
+          const visible = ws.sessionIds.filter((id) => {
+            const summary = byId[id];
+            return summary !== undefined && !summary.blank && !archived.has(id);
+          });
+          const base = [...visible].sort((a, b) => {
+            const left = byId[a].updatedAt;
+            const right = byId[b].updatedAt;
+            if (left !== right) return right - left;
+            return a < b ? -1 : 1;
+          });
+          const computed = [...base.filter(id => pinned.has(id)), ...base.filter(id => !pinned.has(id))];
+          const inWorkspace = new Set(ws.sessionIds);
+          const domOrder = [...document.querySelectorAll('[data-row-key^="session:"]')]
+            .map(el => (el.getAttribute('data-row-key') ?? '').slice('session:'.length))
+            .filter(id => inWorkspace.has(id) && computed.includes(id));
+          let ordered = computed;
+          if (domOrder.length >= 2 && domOrder.includes(current.id)) {
+            const mounted = new Set(domOrder);
+            ordered = [...domOrder, ...computed.filter(id => !mounted.has(id))];
           }
           const index = ordered.indexOf(current.id);
           if (index < 0 || ordered.length < 2) return { status: 'blocked', reason: 'no sibling session' };
@@ -250,6 +267,18 @@ window.__ModuleLoader__.load({
           const clamped = Math.min(active, Math.max(rows.length - 1, 0));
 
           React.useEffect(() => { setActive(0); }, [query]);
+          // Close on Escape wherever the focus is (capture phase, panel lifetime).
+          React.useEffect(() => {
+            if (!open) return undefined;
+            const onEsc = (event) => {
+              if (event.key !== 'Escape') return;
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              setOpen(false);
+            };
+            window.addEventListener('keydown', onEsc, true);
+            return () => { window.removeEventListener('keydown', onEsc, true); };
+          }, [open]);
           React.useEffect(() => {
             if (open) {
               setQuery('');
@@ -322,23 +351,6 @@ window.__ModuleLoader__.load({
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay', id: 'workspace-palette', order: 1000,
         }, Palette));
-
-        // Visible sidebar-foot button: backup entry point and load evidence.
-        ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
-          name: 'sidebar.footer.action', id: 'workspace-palette', order: 100,
-        }, function PaletteButton() {
-          return h('button', {
-            type: 'button',
-            title: t('placeholder'),
-            'aria-label': t('placeholder'),
-            onClick: () => openPalette(),
-            style: {
-              background: 'none', border: 'none', cursor: 'pointer', padding: '4px',
-              color: 'var(--dsw-alias-label-secondary)', display: 'flex', alignItems: 'center',
-            },
-          }, h('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': true },
-            h('path', { d: 'M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z', fill: 'currentColor' })));
-        }));
 
         console.log('dsh-workspace-palette: client module applied');
 

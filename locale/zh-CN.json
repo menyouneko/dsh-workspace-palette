@@ -1,7 +1,6 @@
 {
   "meta": {
-    "title": "工作区快捷切换",
-    "description": "Ctrl/Cmd+P 快速搜索并切换工作区与会话。",
-    "detail": "docs/DETAIL.md"
+    "title": "工作区快捷面板",
+    "description": "工作区快捷切换插件，按 Ctrl+P（macOS 为 Cmd+P）或 Ctrl+Shift+P，可快速搜索并打开对应项目。在当前工作区中按 Ctrl+上/下（macOS 为 Cmd+上/下）按侧栏显示顺序循环切换上一个/下一个会话。"
   }
 }
